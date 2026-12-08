@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Desktop Comes Alive</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Boot Screen -->
+
+    <section id="boot-screen">
+
+        <img src="assets/computer.ico"
+             class="boot-logo"
+             alt="Computer">
+
+        <h1>Starting Windows...</h1>
+
+        <div class="boot-progress">
+            <div id="boot-fill"></div>
+        </div>
+
+    </section>
+
+
+    <!-- Desktop -->
+
+    <main id="desktop" class="hidden">
+
+        <div id="workspace">
+
+            <!-- Desktop Icons -->
+
+            <div id="desktop-icons">
+
+                <button id="computer" class="desktop-icon">
+                    <img src="assets/computer.ico" alt="">
+                    <span>My Computer</span>
+                </button>
+
+                <div class="folder-slot">
+
+                    <button id="folder" class="desktop-icon">
+                        <img src="assets/folder.ico" alt="">
+                        <span>My Documents</span>
+                    </button>
+
+                </div>
+
+                <button id="recycle-bin" class="desktop-icon">
+                    <img src="assets/recycle.ico" alt="">
+                    <span>Recycle Bin</span>
+                </button>
+
+                <div class="desktop-icon">
+                    <img src="assets/internet.ico" alt="">
+                    <span>Internet Explorer</span>
+                </div>
+
+                <div class="desktop-icon">
+                    <img src="assets/minesweeper.ico" alt="">
+                    <span>Minesweeper</span>
+                </div>
+
+            </div>
+
+
+            <!-- Document -->
+
+            <button id="document-file"
+                    class="desktop-icon hidden"
+                    draggable="true">
+
+                <img src="assets/file.ico"
+                     alt=""
+                     draggable="false">
+
+                <span>Document.txt</span>
+
+            </button>
+
+
+            <!-- My Computer Window -->
+
+            <section id="computer-window"
+                     class="window hidden">
+
+                <div class="title-bar">
+
+                    <span>My Computer</span>
+
+                    <button id="computer-close"
+                            class="close-button"
+                            aria-label="Close">×</button>
+
+                </div>
+
+                <div class="menu-bar">
+                    File &nbsp; Edit &nbsp; View &nbsp; Help
+                </div>
+
+                <div class="window-content">
+
+                    <div class="computer-info">
+
+                        <img src="assets/computer.ico" alt="">
+
+                        <div>
+                            <h3>My Computer</h3>
+                            <p>Desktop System</p>
+                            <p>Local Disk (C:)</p>
+                            <p>System ready</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Documents Window -->
+
+            <section id="folder-window"
+                     class="window hidden">
+
+                <div class="title-bar">
+
+                    <span>My Documents</span>
+
+                    <button id="folder-close"
+                            class="close-button"
+                            aria-label="Close">×</button>
+
+                </div>
+
+                <div class="menu-bar">
+                    File &nbsp; Edit &nbsp; View &nbsp; Help
+                </div>
+
+                <div class="address-bar">
+
+                    Address
+
+                    <div class="address-field">
+                        C:\My Documents
+                    </div>
+
+                </div>
+
+                <div class="window-content">
+
+                    <div class="file-list">
+
+                        <img src="assets/file.ico" alt="">
+
+                        <div>
+                            <strong>Document.txt</strong>
+                            <p>Text Document</p>
+                            <p>1 KB</p>
+                        </div>
+
+                    </div>
+
+                    <p>Document.txt is available on the desktop.</p>
+
+                    <div class="window-actions">
+
+                        <button id="folder-ok"
+                                class="retro-button">
+                            OK
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="window-status">
+                    1 object(s)
+                </div>
+
+            </section>
+
+
+            <!-- Shutdown Window -->
+
+            <section id="shutdown-window"
+                     class="window hidden">
+
+                <div class="title-bar">
+
+                    <span>Shut Down Windows</span>
+
+                    <button id="shutdown-close"
+                            class="close-button"
+                            aria-label="Cancel shutdown">×</button>
+
+                </div>
+
+                <div class="window-content">
+
+                    <div class="shutdown-message">
+
+                        <img src="assets/computer.ico" alt="">
+
+                        <div>
+                            <p>Shut down the computer?</p>
+                            <p>Hold the button for 3 seconds.</p>
+                        </div>
+
+                    </div>
+
+                    <button id="power-button"
+                            class="retro-button">
+                        Hold to Shut Down
+                    </button>
+
+                    <div class="shutdown-progress">
+                        <div id="shutdown-fill"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Instructions -->
+
+            <div id="desktop-hint">
+                Open My Documents.
+            </div>
+
+        </div>
+
+
+        <!-- Start Menu -->
+
+        <div id="start-menu" class="hidden">
+
+            <div class="start-sidebar">
+                Windows
+            </div>
+
+            <div class="start-items">
+
+                <button id="menu-documents">
+                    <img src="assets/folder.ico" alt="">
+                    Documents
+                </button>
+
+                <hr>
+
+                <button id="menu-shutdown" disabled>
+                    <img src="assets/computer.ico" alt="">
+                    Shut Down...
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Taskbar -->
+
+        <footer id="taskbar">
+
+            <button id="start-button" class="retro-button">
+
+                <img src="assets/start.ico" alt="">
+
+                <strong>Start</strong>
+
+            </button>
+
+            <div id="task-status">
+                Desktop
+            </div>
+
+            <div id="system-clock">
+                00:00
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- Final Screen -->
+
+    <section id="end-screen" class="hidden">
+
+        <h2>It is now safe to turn off your computer.</h2>
+
+        <button id="restart-button"
+                class="retro-button">
+            Restart
+        </button>
+
+    </section>
+
+</body>
+</html>

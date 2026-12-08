@@ -1,0 +1,748 @@
+
+/* General Styles */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: black;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 14px;
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* Boot Screen */
+
+#boot-screen {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    background-color: black;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.boot-logo {
+    width: 100px;
+    height: 100px;
+
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+#boot-screen h1 {
+    font-family: monospace;
+    font-weight: normal;
+    font-size: 25px;
+
+    margin: 30px 0 25px;
+}
+
+.boot-progress {
+    width: 300px;
+    max-width: 80%;
+    height: 25px;
+
+    padding: 3px;
+    border: 2px solid white;
+}
+
+#boot-fill {
+    width: 0;
+    height: 100%;
+
+    background-color: #000080;
+
+    transition: width 0.1s;
+}
+
+
+/* Desktop */
+
+#desktop {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    background-color: #008080;
+    background-image: url("assets/1.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+#workspace {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 36px;
+
+    overflow: hidden;
+}
+
+
+/* Desktop Icons */
+
+#desktop-icons {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    width: 100px;
+    padding: 10px;
+}
+
+.desktop-icon {
+    width: 90px;
+    height: 80px;
+
+    padding: 5px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 5px;
+
+    background-color: transparent;
+    border: 1px solid transparent;
+
+    color: white;
+
+    font-size: 12px;
+    text-align: center;
+
+    user-select: none;
+}
+
+.desktop-icon img {
+    width: 42px;
+    height: 42px;
+
+    object-fit: contain;
+    image-rendering: pixelated;
+
+    pointer-events: none;
+}
+
+.desktop-icon span {
+    text-shadow: 1px 1px 2px black;
+    pointer-events: none;
+}
+
+button.desktop-icon:hover {
+    background-color: rgba(0, 0, 128, 0.2);
+    border: 1px dotted white;
+}
+
+.desktop-icon.selected {
+    background-color: rgba(0, 0, 128, 0.5);
+    border: 1px dotted white;
+}
+
+
+/* Moving Folder */
+
+.folder-slot {
+    width: 90px;
+    height: 80px;
+    flex-shrink: 0;
+}
+
+#folder {
+    transition: top 0.3s, left 0.3s;
+}
+
+
+/* Document */
+
+#document-file {
+    position: absolute;
+
+    left: 55%;
+    top: 30%;
+
+    cursor: grab;
+}
+
+#document-file:active {
+    cursor: grabbing;
+}
+
+
+/* Desktop Instructions */
+
+#desktop-hint {
+    position: absolute;
+
+    right: 15px;
+    bottom: 12px;
+
+    max-width: 85%;
+
+    padding: 8px 12px;
+
+    background-color: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    font-size: 12px;
+    line-height: 18px;
+
+    pointer-events: none;
+}
+
+
+/* Classic Windows Buttons */
+
+.retro-button,
+.close-button {
+    background-color: #c0c0c0;
+    color: black;
+
+    border-top: 2px solid white;
+    border-left: 2px solid white;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+
+    border-radius: 0;
+
+    padding: 5px 18px;
+}
+
+.retro-button:active,
+.close-button:active {
+    border-top-color: #404040;
+    border-left-color: #404040;
+    border-right-color: white;
+    border-bottom-color: white;
+}
+
+
+/* Windows */
+
+.window {
+    position: absolute;
+
+    top: 45%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 440px;
+
+    max-width: calc(100% - 24px);
+    max-height: 90%;
+
+    padding: 3px;
+
+    background-color: #c0c0c0;
+
+    border-top: 2px solid white;
+    border-left: 2px solid white;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+
+    box-shadow: 3px 3px rgba(0, 0, 0, 0.4);
+
+    overflow-y: auto;
+
+    z-index: 20;
+}
+
+.title-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 25px;
+
+    padding: 3px 5px;
+
+    background-color: #000080;
+    color: white;
+
+    font-weight: bold;
+}
+
+.close-button {
+    width: 21px;
+    height: 21px;
+
+    padding: 0;
+
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 16px;
+}
+
+.menu-bar {
+    padding: 7px 8px;
+
+    border-bottom: 1px solid #888888;
+
+    font-size: 13px;
+}
+
+.window-content {
+    padding: 18px;
+}
+
+.window-content p {
+    line-height: 1.5;
+}
+
+.window-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 18px;
+}
+
+.window-status {
+    padding: 5px 8px;
+
+    border: 2px inset #dddddd;
+
+    font-size: 12px;
+}
+
+
+/* My Computer Window */
+
+.computer-info {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 20px;
+}
+
+.computer-info img {
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+}
+
+.computer-info h3 {
+    margin-top: 0;
+}
+
+.computer-info p {
+    margin: 5px 0;
+}
+
+
+/* Documents Window */
+
+.address-bar {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+    padding: 5px 8px;
+
+    font-size: 12px;
+}
+
+.address-field {
+    flex: 1;
+
+    padding: 5px;
+
+    background-color: white;
+
+    border: 2px inset #cccccc;
+
+    overflow-wrap: anywhere;
+}
+
+.file-list {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+    padding: 15px;
+
+    background-color: white;
+
+    border: 2px inset #aaaaaa;
+}
+
+.file-list img {
+    width: 40px;
+    height: 40px;
+
+    object-fit: contain;
+}
+
+.file-list p {
+    margin: 5px 0;
+
+    color: #555555;
+    font-size: 12px;
+}
+
+
+/* Taskbar */
+
+#taskbar {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    height: 36px;
+
+    padding: 4px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    background-color: #c0c0c0;
+
+    border-top: 2px solid white;
+
+    z-index: 30;
+}
+
+#start-button {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    height: 27px;
+
+    padding: 2px 8px;
+}
+
+#start-button img {
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+#task-status {
+    width: 160px;
+    min-width: 0;
+
+    padding: 4px 8px;
+
+    background-color: #d4d4d4;
+    border: 2px inset #dddddd;
+
+    font-size: 12px;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+#system-clock {
+    margin-left: auto;
+
+    padding: 4px 10px;
+
+    border: 2px inset #dddddd;
+
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* Start Menu */
+
+#start-menu {
+    position: absolute;
+
+    left: 3px;
+    bottom: 36px;
+
+    width: 220px;
+
+    display: flex;
+
+    background-color: #c0c0c0;
+
+    border: 2px outset #eeeeee;
+
+    box-shadow: 2px 2px rgba(0, 0, 0, 0.4);
+
+    z-index: 35;
+}
+
+.start-sidebar {
+    padding: 8px 5px;
+
+    background-color: #000080;
+    color: white;
+
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.start-items {
+    flex: 1;
+    padding: 4px;
+}
+
+.start-items button {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 12px 8px;
+
+    background-color: transparent;
+    border: none;
+
+    text-align: left;
+}
+
+.start-items button img {
+    width: 25px;
+    height: 25px;
+
+    object-fit: contain;
+}
+
+.start-items button:hover:not(:disabled) {
+    background-color: #000080;
+    color: white;
+}
+
+.start-items button:disabled {
+    color: #808080;
+    cursor: default;
+}
+
+
+/* Shutdown Window */
+
+#shutdown-window {
+    width: 400px;
+}
+
+#workspace.shutting-down {
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+#workspace.shutting-down .desktop-icon {
+    opacity: 0.4;
+}
+
+#workspace.shutting-down #desktop-hint {
+    display: none;
+}
+
+.shutdown-message {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.shutdown-message img {
+    width: 50px;
+    height: 50px;
+
+    object-fit: contain;
+}
+
+#power-button {
+    width: 100%;
+
+    margin-top: 15px;
+    padding: 10px;
+
+    user-select: none;
+    touch-action: none;
+}
+
+.shutdown-progress {
+    width: 100%;
+    height: 23px;
+
+    margin-top: 15px;
+
+    background-color: #aaaaaa;
+
+    border: 2px inset #dddddd;
+}
+
+#shutdown-fill {
+    width: 0;
+    height: 100%;
+
+    background-color: #000080;
+}
+
+
+/* Final Screen */
+
+#end-screen {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background-color: black;
+    color: #e8ac65;
+
+    text-align: center;
+}
+
+#end-screen h2 {
+    font-family: monospace;
+
+    font-size: 23px;
+    font-weight: normal;
+}
+
+#restart-button {
+    margin-top: 25px;
+}
+
+
+/* Recycle Bin Animation */
+
+@keyframes shake {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-7px);
+    }
+
+    50% {
+        transform: translateX(7px);
+    }
+
+    75% {
+        transform: translateX(-7px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+.shake {
+    animation: shake 0.4s;
+}
+
+
+/* Responsive Layout */
+
+@media screen and (max-width: 600px),
+       screen and (max-height: 520px) {
+
+    #desktop-icons {
+        display: grid;
+
+        grid-template-columns: 75px 75px;
+
+        width: 170px;
+
+        gap: 5px;
+    }
+
+    .desktop-icon,
+    .folder-slot {
+        width: 75px;
+        height: 72px;
+    }
+
+    .desktop-icon {
+        font-size: 11px;
+    }
+
+    .desktop-icon img {
+        width: 34px;
+        height: 34px;
+    }
+
+    #document-file {
+        left: auto;
+        right: 10px;
+        top: 65%;
+    }
+
+    .window {
+        max-width: calc(100% - 16px);
+    }
+
+    .window-content {
+        padding: 12px;
+    }
+
+    #desktop-hint {
+        right: 8px;
+        bottom: 8px;
+
+        font-size: 11px;
+    }
+
+    #task-status {
+        width: 100px;
+    }
+
+    #system-clock {
+        padding: 4px 6px;
+    }
+
+    #boot-screen h1 {
+        font-size: 20px;
+    }
+
+    #end-screen h2 {
+        font-size: 18px;
+    }
+
+}
