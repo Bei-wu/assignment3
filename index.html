@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desktop Comes Alive</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Boot screen -->
+    <section id="boot-screen" class="full-screen">
+
+        <div class="computer-icon boot-computer"></div>
+
+        <h1>Starting System...</h1>
+
+        <div class="boot-progress">
+            <div id="boot-fill"></div>
+        </div>
+
+        <p class="boot-caption">Desktop OS 1.0</p>
+
+    </section>
+
+
+    <!-- Main desktop -->
+    <main id="desktop" class="hidden">
+
+        <div id="workspace">
+
+            <!-- Computer icon -->
+            <button id="computer" class="desktop-icon">
+                <span class="icon-picture computer-icon"></span>
+                <span>My Computer</span>
+            </button>
+
+            <!-- Documents folder -->
+            <button id="folder" class="desktop-icon">
+                <span class="icon-picture folder-icon"></span>
+                <span>Documents</span>
+            </button>
+
+            <!-- Settings icon -->
+            <button id="settings" class="desktop-icon">
+                <span class="icon-picture settings-icon">⚙</span>
+                <span>Settings</span>
+            </button>
+
+            <!-- Recycle bin -->
+            <button id="recycle-bin" class="desktop-icon">
+                <span class="icon-picture bin-icon">♻</span>
+                <span>Recycle Bin</span>
+            </button>
+
+            <!-- Hidden file -->
+            <button id="secret-file"
+                    class="desktop-icon hidden"
+                    draggable="true">
+                <span class="icon-picture file-icon"></span>
+                <span>Secret.txt</span>
+            </button>
+
+            <!-- Current system instruction -->
+            <div id="desktop-hint">
+                Open Documents to begin.
+            </div>
+
+
+            <!-- System message window -->
+            <section id="message-window"
+                     class="window hidden">
+
+                <div class="title-bar">
+                    <span id="message-title">System Message</span>
+                    <button id="message-close"
+                            class="close-button"
+                            aria-label="Close">×</button>
+                </div>
+
+                <div class="window-content">
+
+                    <div class="message-content">
+
+                        <span id="message-symbol"
+                              class="message-symbol">!</span>
+
+                        <p id="message-text"></p>
+
+                    </div>
+
+                    <div class="window-actions">
+                        <button id="message-ok"
+                                class="retro-button">OK</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Documents window -->
+            <section id="folder-window"
+                     class="window hidden">
+
+                <div class="title-bar">
+                    <span>Documents</span>
+                    <button id="folder-close"
+                            class="close-button"
+                            aria-label="Close">×</button>
+                </div>
+
+                <div class="window-content">
+
+                    <div class="file-list">
+                        <span class="file-icon"></span>
+
+                        <div>
+                            <strong>Secret.txt</strong>
+                            <p>Text Document</p>
+                        </div>
+                    </div>
+
+                    <p>The file has been moved to the desktop.</p>
+
+                    <div class="window-actions">
+                        <button id="folder-ok"
+                                class="retro-button">OK</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Display settings window -->
+            <section id="settings-window"
+                     class="window hidden">
+
+                <div class="title-bar">
+                    <span>Display Properties</span>
+                    <button id="settings-close"
+                            class="close-button"
+                            aria-label="Close">×</button>
+                </div>
+
+                <div class="window-content">
+
+                    <div class="tabs">
+                        <span class="active-tab">Appearance</span>
+                    </div>
+
+                    <div class="settings-body">
+
+                        <!-- Monitor preview -->
+                        <div class="monitor-preview">
+
+                            <div id="preview-screen">
+                                <div class="preview-folder"></div>
+                                <div class="preview-window"></div>
+                            </div>
+
+                        </div>
+
+                        <!-- Display controls -->
+                        <div class="settings-controls">
+
+                            <p>Desktop Color:</p>
+
+                            <div class="color-options">
+
+                                <button class="color-button"
+                                        data-color="#008080"
+                                        style="background-color: #008080"
+                                        aria-label="Teal">
+                                </button>
+
+                                <button class="color-button"
+                                        data-color="#24558c"
+                                        style="background-color: #24558c"
+                                        aria-label="Blue">
+                                </button>
+
+                                <button class="color-button"
+                                        data-color="#68618d"
+                                        style="background-color: #68618d"
+                                        aria-label="Purple">
+                                </button>
+
+                                <button class="color-button"
+                                        data-color="#454545"
+                                        style="background-color: #454545"
+                                        aria-label="Gray">
+                                </button>
+
+                                <button class="color-button"
+                                        data-color="#80694e"
+                                        style="background-color: #80694e"
+                                        aria-label="Brown">
+                                </button>
+
+                            </div>
+
+                            <label for="icon-size">Icon Size:</label>
+
+                            <input type="range"
+                                   id="icon-size"
+                                   min="32"
+                                   max="52"
+                                   value="40">
+
+                            <label class="check-option">
+                                <input type="checkbox"
+                                       id="random-layout">
+                                Random Layout
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <p id="settings-status"
+                       class="status-text">
+                        Change the desktop appearance.
+                    </p>
+
+                    <div class="window-actions">
+
+                        <button id="restore-defaults"
+                                class="retro-button">
+                            Reset
+                        </button>
+
+                        <button id="apply-settings"
+                                class="retro-button">
+                            Apply
+                        </button>
+
+                        <button id="settings-ok"
+                                class="retro-button">
+                            OK
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Shutdown window -->
+            <section id="shutdown-window"
+                     class="window hidden">
+
+                <div class="title-bar">
+                    <span>Shut Down</span>
+                    <button id="shutdown-close"
+                            class="close-button"
+                            aria-label="Close">×</button>
+                </div>
+
+                <div class="window-content">
+
+                    <div class="message-content">
+                        <span class="power-symbol">⏻</span>
+                        <p>Hold the power button for 3 seconds.</p>
+                    </div>
+
+                    <button id="power-button"
+                            class="retro-button">
+                        Hold to Shut Down
+                    </button>
+
+                    <div class="shutdown-progress">
+                        <div id="shutdown-fill"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Start menu -->
+        <div id="start-menu" class="hidden">
+
+            <div class="start-menu-title">Desktop OS</div>
+
+            <div class="start-menu-items">
+
+                <button id="menu-settings">
+                    ⚙ Settings
+                </button>
+
+                <button id="menu-shutdown">
+                    ⏻ Shut Down
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Taskbar -->
+        <footer id="taskbar">
+
+            <button id="start-button" class="retro-button">
+
+                <span class="start-logo">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+
+                Start
+
+            </button>
+
+            <div id="task-status">Desktop</div>
+
+            <div id="system-clock">00:00</div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- Final shutdown screen -->
+    <section id="end-screen"
+             class="full-screen hidden">
+
+        <h2>It is now safe to turn off your computer.</h2>
+
+        <button id="restart-button"
+                class="retro-button">
+            Restart
+        </button>
+
+    </section>
+
+</body>
+</html>
