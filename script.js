@@ -1,4 +1,3 @@
-
 // Get page elements
 
 const bootScreen = document.getElementById("boot-screen");
